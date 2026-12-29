@@ -1,0 +1,70 @@
+{
+  "pluginAlias": "BoseSoundbar",
+  "pluginType": "platform",
+  "singular": true,
+  "headerDisplay": "Controls Bose Smart Soundbar volume locally. A Bose account login is needed once to get the control token the soundbar requires; after that, tokens are refreshed automatically and cached in the Homebridge storage folder.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Platform name",
+        "type": "string",
+        "default": "Bose Soundbar"
+      },
+      "email": {
+        "title": "Bose account email",
+        "type": "string",
+        "format": "email",
+        "required": true
+      },
+      "password": {
+        "title": "Bose account password",
+        "type": "string",
+        "required": true,
+        "x-schema-form": {
+          "type": "password"
+        }
+      },
+      "devices": {
+        "title": "Soundbars",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "title": "Name",
+              "type": "string",
+              "default": "Soundbar",
+              "required": true
+            },
+            "host": {
+              "title": "IP address",
+              "type": "string",
+              "required": true,
+              "description": "Give the soundbar a DHCP reservation so this doesn't change."
+            },
+            "deviceId": {
+              "title": "Device ID (optional)",
+              "type": "string",
+              "description": "Learned automatically from the soundbar. Only set this if the plugin logs that it couldn't find it."
+            },
+            "maxVolume": {
+              "title": "Max volume",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 100,
+              "description": "HomeKit 100% maps to this level, so a stray 'set to 100%' can't blast the room."
+            },
+            "dialogueSwitch": {
+              "title": "Dialogue Mode switch",
+              "type": "boolean",
+              "default": true,
+              "description": "Adds a switch that turns the soundbar's Dialogue mode on and off."
+            }
+          }
+        }
+      }
+    }
+  }
+}

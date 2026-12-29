@@ -1,0 +1,49 @@
+{
+  "name": "homebridge-bose-soundbar",
+  "displayName": "Bose Smart Soundbar",
+  "version": "0.2.1",
+  "description": "Control the volume and mute of a Bose Smart Soundbar (900/700/Ultra) from HomeKit over its local WebSocket API.",
+  "type": "module",
+  "main": "dist/index.js",
+  "license": "MIT",
+  "author": "nodevkev",
+  "homepage": "https://github.com/nodevkev/homebridge-bose-soundbar#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nodevkev/homebridge-bose-soundbar.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nodevkev/homebridge-bose-soundbar/issues"
+  },
+  "keywords": [
+    "homebridge-plugin",
+    "bose",
+    "soundbar",
+    "volume"
+  ],
+  "engines": {
+    "node": "^20.18.0 || ^22.10.0 || ^24.0.0 || ^25.0.0",
+    "homebridge": "^1.8.0 || ^2.0.0-beta.0"
+  },
+  "files": [
+    "LICENSE",
+    "README.md",
+    "config.schema.json",
+    "dist"
+  ],
+  "scripts": {
+    "build": "rimraf ./dist && tsc",
+    "watch": "npm run build && npm link && nodemon",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.5.13",
+    "homebridge": "^2.0.0",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.7.0"
+  }
+}
